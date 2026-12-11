@@ -37,7 +37,8 @@ public class MyLinkedList
         myLinkedList.Search(35);
 
         myLinkedList.GetNodeIndex(myLinkedList.headNode);
-        myLinkedList.GetNodeIndex(myLinkedList.Search(75));
+        myLinkedList.node = myLinkedList.Search(75);
+        myLinkedList.GetNodeIndex(myLinkedList.node);
 
 
     }
@@ -160,6 +161,7 @@ public class MyLinkedList
     public int GetNodeIndex(Node selectedNode)
     {
         int index = 0;
+        node = headNode;
         while (node != null)
         {
             if (node == selectedNode)
@@ -168,11 +170,32 @@ public class MyLinkedList
                 return index;
             }
             index++;
+            node = node.next;
         }
         
         Console.WriteLine("Can't find Node Index");
         return 0;
     }
+
+    public int GetNodeIndex(int data)
+    {
+        int index = 0;
+        node = headNode;
+
+        while (node != null)
+        {
+            if (node.data == data)
+            {
+                Console.WriteLine("Node Index: " + index);
+                return index;
+            }
+            index++;
+            node = node.next;
+        }
+
+        return 0;
+    }
+    
     public Node Search(int data){
         node = headNode;
         while (node != null)
@@ -222,5 +245,12 @@ public class MyLinkedList
     {
         //how to sort this algo...
 
+    }
+
+    public int TotalNodes()
+    {
+        int totalNodes = 0;
+        
+        return totalNodes;
     }
 }
