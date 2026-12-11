@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Linked List")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+657959d3a26eb4aa92937d23355d6124d8427a9b")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+618b4e4cb24ee462a9febe6cb19a0ee080ae8870")]
 [assembly: System.Reflection.AssemblyProductAttribute("Linked List")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Linked List")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

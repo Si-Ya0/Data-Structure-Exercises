@@ -1,5 +1,4 @@
 ﻿using System;
-
 public class Node
 {
     public int data;
@@ -13,29 +12,30 @@ public class Node
     }
 }
 
-public class LinkedList
+public class MyLinkedList
 {
     Node headNode;
     Node tailNode;
     Node node;
 
-    void Start()
+    static void Main(string[] args)
     {
+        MyLinkedList myLinkedList = new MyLinkedList(); //Have to assign specifically to the class as a var (didn't know and it OOP'ed)
 
         //Append test
-        Append(35);
-        Append(23);
-        Append(75);
-        Append(12);
+        myLinkedList.Append(35);
+        myLinkedList.Append(23);
+        myLinkedList.Append(75);
+        myLinkedList.Append(12);
 
-        PrintLinkedList();
+        myLinkedList.PrintLinkedList();
 
-        Insert(2, 1000);
-        PrintLinkedList();
+        myLinkedList.Insert(2, 1000);
+        myLinkedList.PrintLinkedList();
 
     }
 
-    void PrintLinkedList()
+    public void PrintLinkedList()
     {
         node = headNode;
         Console.WriteLine($"Added nodes: ");
@@ -48,7 +48,7 @@ public class LinkedList
     }
 
 
-    void Append(int data)
+    public void Append(int data)
     {
         Node newNode = new Node(data); //data for that node
         Node tempNode = newNode;
@@ -78,7 +78,7 @@ public class LinkedList
         }
     }
 
-    void Prepend(int data){
+    public void Prepend(int data){
         Node newNode = new Node(data);
         Node tempNode = newNode;
         node = headNode;
@@ -101,7 +101,7 @@ public class LinkedList
         }
     }
 
-    void RemoveFirst()
+    public void RemoveFirst()
     {
         node = headNode;
         if(node == null){
@@ -114,7 +114,7 @@ public class LinkedList
         node = null;
     }
 
-    void RemoveLast()
+    public void RemoveLast()
     {
         node = headNode;
         //Get last node
@@ -129,7 +129,7 @@ public class LinkedList
         node = null;
     }
 
-    void Insert(int index, int data) //Inserts at specified index.
+    public void Insert(int index, int data) //Inserts at specified index.
     {
         Node newNode = new Node(data);
         Node tempLeftNode;
@@ -137,7 +137,6 @@ public class LinkedList
         node = headNode;
         for (int i = 0; i < index - 1; i++)
         {
-            tempLeftNode = node;
             node = node.next;
         }
         tempRightNode = node;
@@ -150,28 +149,28 @@ public class LinkedList
         tempRightNode.previous = node;
     }
 
-    void Search(int data){
+    public void Search(int data){
 
     }
 
-    void Search(Node selectedNode)
+    public void Search(Node selectedNode)
     {
         
     }
 
 
-    void Remove(int Index) //Remove via Index
+    public void Remove(int Index) //Remove via Index
     {
         
     }
 
-    void Remove(Node selectedNode)
+    public void Remove(Node selectedNode)
     {
         
     }
 
 
-    void ReverseLinkedList()
+    public void ReverseLinkedList()
     {
         //how to sort this algo...
 
