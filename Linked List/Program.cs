@@ -37,8 +37,12 @@ public class MyLinkedList
         myLinkedList.Search(35);
 
         myLinkedList.GetNodeIndex(myLinkedList.headNode);
-        myLinkedList.node = myLinkedList.Search(75);
-        myLinkedList.GetNodeIndex(myLinkedList.node);
+        myLinkedList.GetNodeIndex(myLinkedList.Search(75));
+
+        myLinkedList.PrintLinkedList();
+        myLinkedList.TotalNodes();
+        myLinkedList.Remove(2);
+        myLinkedList.PrintLinkedList();
 
 
     }
@@ -231,9 +235,45 @@ public class MyLinkedList
         return null;
     }
 
-    public void Remove(int Index) //Remove via Index
+    public void Remove(int index) //Remove via Index
     {
-        
+        node = headNode;
+        if (TotalNodes() > 1){
+            while (node != null)
+            {
+                if (index <= 0)
+                {
+                    break;
+                }
+                node = node.next;
+                index--;
+            }
+
+            if (node.next == null)
+            {
+                node.previous.next = null;
+                node = null;
+            }
+
+            else if (node.previous == null)
+            {
+                node.next.previous = null;
+                node = null;
+            }
+
+            node.next.previous = null;
+            node.previous.next = null;
+            node = null;
+        }
+
+        else if (TotalNodes() == 1){
+            node = null;
+        }
+
+        else
+        {
+            Console.WriteLine("No nodes to remove");
+        }
     }
 
     public void Remove(Node selectedNode)
@@ -243,14 +283,20 @@ public class MyLinkedList
 
     public void ReverseLinkedList()
     {
-        //how to sort this algo...
-
+        
     }
 
     public int TotalNodes()
     {
         int totalNodes = 0;
-        
+        node = headNode;
+
+        while (node != null)
+        {
+            totalNodes++;
+            node = node.next;
+        }
+        Console.WriteLine("Total Nodes: " + totalNodes);
         return totalNodes;
     }
 }
