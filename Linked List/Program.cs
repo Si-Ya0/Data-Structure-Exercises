@@ -40,8 +40,7 @@ public class MyLinkedList
         myLinkedList.GetNodeIndex(myLinkedList.Search(75));
 
         myLinkedList.PrintLinkedList();
-        myLinkedList.TotalNodes();
-        myLinkedList.Remove(1);
+        myLinkedList.Remove(2);
         myLinkedList.PrintLinkedList();
 
     }
@@ -238,12 +237,9 @@ public class MyLinkedList
     {
         node = headNode;
         if (TotalNodes() > 1){
-            while (node != null)
+            //most likely an node issue within the while loop
+            while (node != null && index > 0)
             {
-                if (index == 0)
-                {
-                    break;
-                }
                 node = node.next;
                 index--;
             }
