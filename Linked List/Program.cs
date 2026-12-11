@@ -41,9 +41,8 @@ public class MyLinkedList
 
         myLinkedList.PrintLinkedList();
         myLinkedList.TotalNodes();
-        myLinkedList.Remove(2);
+        myLinkedList.Remove(1);
         myLinkedList.PrintLinkedList();
-
 
     }
 
@@ -241,7 +240,7 @@ public class MyLinkedList
         if (TotalNodes() > 1){
             while (node != null)
             {
-                if (index <= 0)
+                if (index == 0)
                 {
                     break;
                 }
@@ -249,25 +248,30 @@ public class MyLinkedList
                 index--;
             }
 
-            if (node.next == null)
+            if (node == tailNode)
             {
+                tailNode = node.previous;
                 node.previous.next = null;
                 node = null;
+
             }
 
-            else if (node.previous == null)
+            else if (node == headNode)
             {
+                headNode = node.next;
                 node.next.previous = null;
                 node = null;
             }
 
-            node.next.previous = null;
-            node.previous.next = null;
+            node.next.previous = node.previous;
+            node.previous.next = node.next;
             node = null;
         }
 
         else if (TotalNodes() == 1){
             node = null;
+            headNode = null;
+            tailNode = null;
         }
 
         else
