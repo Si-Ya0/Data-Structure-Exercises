@@ -1,4 +1,5 @@
-﻿using System;
+﻿using System.Diagnostics;
+
 public class Node
 {
     public int data;
@@ -33,10 +34,14 @@ public class MyLinkedList
         myLinkedList.Insert(2, 1000);
         myLinkedList.PrintLinkedList();
 
+        myLinkedList.Search(4);
+        myLinkedList.Search(35);
+
     }
 
     public void PrintLinkedList()
     {
+        Console.WriteLine("____________________________");
         node = headNode;
         Console.WriteLine($"Added nodes: ");
         while (node != null)
@@ -46,7 +51,6 @@ public class MyLinkedList
         }
         Console.WriteLine("____________________________");
     }
-
 
     public void Append(int data)
     {
@@ -149,15 +153,28 @@ public class MyLinkedList
         tempRightNode.previous = node;
     }
 
-    public void Search(int data){
+    public Node Search(int data){
+        node = headNode;
+        while (node != null)
+        {
+            if (node.data == data)
+            {
+                Console.WriteLine("Found Node: " + node + "| Node value: " + node.data);
+                return node;
+            }
 
+            node = node.next;
+        }
+
+        Console.WriteLine("Can't find node: Returning Null");
+        node = headNode;
+        return null;
     }
 
     public void Search(Node selectedNode)
     {
         
     }
-
 
     public void Remove(int Index) //Remove via Index
     {
@@ -168,7 +185,6 @@ public class MyLinkedList
     {
         
     }
-
 
     public void ReverseLinkedList()
     {
