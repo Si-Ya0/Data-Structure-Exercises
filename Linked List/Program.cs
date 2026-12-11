@@ -1,5 +1,4 @@
-﻿using System.Diagnostics;
-
+﻿
 public class Node
 {
     public int data;
@@ -36,6 +35,10 @@ public class MyLinkedList
 
         myLinkedList.Search(4);
         myLinkedList.Search(35);
+
+        myLinkedList.GetNodeIndex(myLinkedList.headNode);
+        myLinkedList.GetNodeIndex(myLinkedList.Search(75));
+
 
     }
 
@@ -153,6 +156,23 @@ public class MyLinkedList
         tempRightNode.previous = node;
     }
 
+
+    public int GetNodeIndex(Node selectedNode)
+    {
+        int index = 0;
+        while (node != null)
+        {
+            if (node == selectedNode)
+            {
+                Console.WriteLine("Node Index: " + index);
+                return index;
+            }
+            index++;
+        }
+        
+        Console.WriteLine("Can't find Node Index");
+        return 0;
+    }
     public Node Search(int data){
         node = headNode;
         while (node != null)
@@ -167,13 +187,25 @@ public class MyLinkedList
         }
 
         Console.WriteLine("Can't find node: Returning Null");
-        node = headNode;
         return null;
     }
 
-    public void Search(Node selectedNode)
+    public Node Search(Node selectedNode)
     {
+        node = headNode;
         
+        while (node != null)
+        {
+            if (node == selectedNode)
+            {
+                Console.WriteLine("Found Node: " + node + "| Node value: " + node.data);
+                return node;
+            }
+            node = node.next;
+        }
+
+        Console.WriteLine("Can't find node: Returning Null");
+        return null;
     }
 
     public void Remove(int Index) //Remove via Index
