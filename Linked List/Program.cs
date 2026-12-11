@@ -1,4 +1,4 @@
-﻿
+﻿using System;
 
 public class Node
 {
@@ -13,7 +13,7 @@ public class Node
     }
 }
 
-public class LinkedList : MonoBehaviour
+public class LinkedList
 {
     Node headNode;
     Node tailNode;
@@ -38,13 +38,13 @@ public class LinkedList : MonoBehaviour
     void PrintLinkedList()
     {
         node = headNode;
-        Debug.Log($"Added nodes: ");
+        Console.WriteLine($"Added nodes: ");
         while (node != null)
         {
-            Debug.Log(node.data);
+            Console.WriteLine(node.data);
             node = node.next;
         }
-        print("____________________________");
+        Console.WriteLine("____________________________");
     }
 
 
@@ -105,7 +105,7 @@ public class LinkedList : MonoBehaviour
     {
         node = headNode;
         if(node == null){
-            Debug.Log("Nothing in list.");
+            Console.WriteLine("Nothing in list.");
             return;
         }
 
@@ -119,7 +119,7 @@ public class LinkedList : MonoBehaviour
         node = headNode;
         //Get last node
         if(node == null){
-            Debug.Log("Nothing in list.");
+            Console.WriteLine("Nothing in list.");
             return;
         }
 
