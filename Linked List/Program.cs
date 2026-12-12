@@ -39,7 +39,7 @@ public class MyLinkedList
         myLinkedList.GetNodeIndex(myLinkedList.Search(75));
 
         myLinkedList.PrintLinkedList();
-        //myLinkedList.Remove(2);
+        myLinkedList.Remove(2);
         myLinkedList.PrintLinkedList();
 
     }
