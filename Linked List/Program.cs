@@ -1,5 +1,4 @@
-﻿
-public class Node
+﻿public class Node
 {
     public int data;
     public Node next;
@@ -40,7 +39,7 @@ public class MyLinkedList
         myLinkedList.GetNodeIndex(myLinkedList.Search(75));
 
         myLinkedList.PrintLinkedList();
-        myLinkedList.Remove(2);
+        //myLinkedList.Remove(2);
         myLinkedList.PrintLinkedList();
 
     }
@@ -236,12 +235,18 @@ public class MyLinkedList
     public void Remove(int index) //Remove via Index
     {
         node = headNode;
+        Console.WriteLine($"Node Head value: {node.data}");
+        if (index >= TotalNodes() || index < 0)
+        {
+            Console.WriteLine("Index out of range of node index");
+            return;
+        }
+
         if (TotalNodes() > 1){
             //most likely an node issue within the while loop
-            while (node != null && index > 0)
+            for (int i = 0; i < index - 1; i++)
             {
                 node = node.next;
-                index--;
             }
 
             if (node == tailNode)
@@ -249,6 +254,7 @@ public class MyLinkedList
                 tailNode = node.previous;
                 node.previous.next = null;
                 node = null;
+                return;
 
             }
 
@@ -257,10 +263,16 @@ public class MyLinkedList
                 headNode = node.next;
                 node.next.previous = null;
                 node = null;
+                return;
             }
 
-            node.next.previous = node.previous;
-            node.previous.next = node.next;
+            //The part that is null referenced?
+            node.next = null;
+            node.previous = null;
+            //node.next.previous = node.previous;
+            //node.previous.next = node.next;
+            //
+            
             node = null;
         }
 
