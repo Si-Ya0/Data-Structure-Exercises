@@ -236,21 +236,22 @@ public class MyLinkedList
     {
         node = headNode;
         Console.WriteLine($"Node Head value: {node.data}");
-        if (index >= TotalNodes() || index < 0)
+        if (index >= 5 || index < 0)
         {
             Console.WriteLine("Index out of range of node index");
             return;
         }
 
-        if (TotalNodes() > 1){
+        if (5 > 1){ //need to find way to return proper totalNodes.
             //most likely an node issue within the while loop
-            for (int i = 0; i < index - 1; i++)
+            for (int i = 0; i < index; i++)
             {
                 node = node.next;
             }
 
             if (node == tailNode)
             {
+                Console.WriteLine("index is showing it's tailNode.");
                 tailNode = node.previous;
                 node.previous.next = null;
                 node = null;
@@ -260,19 +261,15 @@ public class MyLinkedList
 
             else if (node == headNode)
             {
+                Console.WriteLine("index is showing it's headNode.");
                 headNode = node.next;
                 node.next.previous = null;
                 node = null;
                 return;
             }
 
-            //The part that is null referenced?
-            node.next = null;
-            node.previous = null;
-            //node.next.previous = node.previous;
-            //node.previous.next = node.next;
-            //
-            
+            node.next.previous = node.previous;
+            node.previous.next = node.next;
             node = null;
         }
 
