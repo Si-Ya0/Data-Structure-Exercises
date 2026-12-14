@@ -11,6 +11,11 @@
     }
 }
 
+public enum SortType
+{
+    SMALL_TO_LARGE, LARGE_TO_SMALL
+}
+
 public class MyLinkedList
 {
     Node headNode;
@@ -26,6 +31,9 @@ public class MyLinkedList
         myLinkedList.Append(23);
         myLinkedList.Append(75);
         myLinkedList.Append(12);
+        myLinkedList.Append(155);
+        myLinkedList.Append(1324);
+        myLinkedList.Append(15322);
 
         myLinkedList.PrintLinkedList();
 
@@ -43,6 +51,8 @@ public class MyLinkedList
         myLinkedList.PrintLinkedList();
         myLinkedList.Remove(myLinkedList.headNode);
         myLinkedList.Remove(myLinkedList.tailNode);
+        myLinkedList.RemoveFirst();
+        myLinkedList.RemoveLast();
         myLinkedList.PrintLinkedList();
 
     }
@@ -115,30 +125,12 @@ public class MyLinkedList
 
     public void RemoveFirst()
     {
-        node = headNode;
-        if(node == null){
-            Console.WriteLine("Nothing in list.");
-            return;
-        }
-
-        headNode = node.next;
-        node.next.previous = null;
-        node = null;
+        Remove(headNode);
     }
 
     public void RemoveLast()
     {
-        node = headNode;
-        //Get last node
-        if(node == null){
-            Console.WriteLine("Nothing in list.");
-            return;
-        }
-
-        node = tailNode;
-        tailNode = node.previous;
-        node.previous.next = null;
-        node = null;
+        Remove(tailNode);
     }
 
     public void Insert(int index, int data) //Inserts at specified index.
@@ -181,7 +173,7 @@ public class MyLinkedList
         return 0;
     }
 
-    public int GetNodeIndex(int data)
+    public int GetNodeIndex(int data) //This only works if there isn't duplicate data (it would just hit first ndoe with data)
     {
         int index = 0;
         node = headNode;
@@ -233,6 +225,14 @@ public class MyLinkedList
 
         Console.WriteLine("Can't find node: Returning Null");
         return null;
+    }
+
+    public Node SearchByIndex(int index)
+    {
+        Node tempNode;
+        tempNode = headNode;
+        
+        return tempNode;
     }
 
     public void Remove(int index) //Remove via Index
@@ -298,6 +298,11 @@ public class MyLinkedList
     }
 
     public void ReverseLinkedList()
+    {
+        //how to reverse algo
+    }
+
+    public void SortLinkedList()
     {
         
     }
