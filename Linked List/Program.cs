@@ -41,6 +41,9 @@ public class MyLinkedList
         myLinkedList.PrintLinkedList();
         myLinkedList.Remove(2);
         myLinkedList.PrintLinkedList();
+        myLinkedList.Remove(myLinkedList.headNode);
+        myLinkedList.Remove(myLinkedList.tailNode);
+        myLinkedList.PrintLinkedList();
 
     }
 
@@ -236,41 +239,20 @@ public class MyLinkedList
     {
         node = headNode;
         Console.WriteLine($"Node Head value: {node.data}");
-        if (index >= 5 || index < 0)
+        if (index >= TotalNodes() || index < 0)
         {
             Console.WriteLine("Index out of range of node index");
             return;
         }
 
-        if (5 > 1){ //need to find way to return proper totalNodes.
+        if (TotalNodes() > 1){ //need to find way to return proper totalNodes.
             //most likely an node issue within the while loop
             for (int i = 0; i < index; i++)
             {
                 node = node.next;
             }
 
-            if (node == tailNode)
-            {
-                Console.WriteLine("index is showing it's tailNode.");
-                tailNode = node.previous;
-                node.previous.next = null;
-                node = null;
-                return;
-
-            }
-
-            else if (node == headNode)
-            {
-                Console.WriteLine("index is showing it's headNode.");
-                headNode = node.next;
-                node.next.previous = null;
-                node = null;
-                return;
-            }
-
-            node.next.previous = node.previous;
-            node.previous.next = node.next;
-            node = null;
+            Remove(node);
         }
 
         else if (TotalNodes() == 1){
@@ -287,7 +269,32 @@ public class MyLinkedList
 
     public void Remove(Node selectedNode)
     {
-        
+        if (selectedNode == headNode)
+        {
+            Console.WriteLine("index is showing it's headNode.");
+            headNode = selectedNode.next;
+            selectedNode = null;
+            headNode.previous = null;
+            return;
+        }
+
+        else if (selectedNode == tailNode)
+        {
+            Console.WriteLine("index is showing it's tailNode.");
+            tailNode = selectedNode.previous;
+            selectedNode = null;
+            tailNode.next = null;
+            return;
+        }
+
+        else if (selectedNode == null)
+        {
+           Console.WriteLine("selectedNode is null");
+        }
+
+        node.next.previous = node.previous;
+        node.previous.next = node.next;
+        node = null;
     }
 
     public void ReverseLinkedList()
@@ -306,6 +313,7 @@ public class MyLinkedList
             node = node.next;
         }
         Console.WriteLine("Total Nodes: " + totalNodes);
+        node = headNode;
         return totalNodes;
     }
 }
