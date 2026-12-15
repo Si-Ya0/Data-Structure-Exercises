@@ -53,7 +53,8 @@ public class MyLinkedList
         myLinkedList.ReverseLinkedList();
         myLinkedList.PrintLinkedList();
 
-        myLinkedList.SortLinkedList(SortType.SMALL_TO_LARGE);
+        //myLinkedList.SortLinkedList(SortType.SMALL_TO_LARGE);
+        myLinkedList.SwapNodes(myLinkedList.headNode.next.next, myLinkedList.tailNode.previous);
         myLinkedList.PrintLinkedList();
 
     }
@@ -353,6 +354,7 @@ public class MyLinkedList
 
         //15, 10, 43, 2, 443, 20, base list e.g. 
         //intitial swap with next node
+        
         //loop 1
         //10, 15, 43, 2, 443, 20, index 0
         //10, 15, 43, 2, 443, 20, index 1
@@ -381,7 +383,12 @@ public class MyLinkedList
     public void SwapNodes(Node nodeOne, Node nodeTwo)
     {
         int nodeOneIndex = GetNodeIndex(nodeOne);
-        int nodeTwoIndex = 
+        int nodeTwoIndex = GetNodeIndex(nodeTwo);
+
+        Insert(nodeTwoIndex, nodeOne.data);
+        Remove(nodeOne);
+        Insert(nodeOneIndex, nodeTwo.data);
+        Remove(nodeTwo);
     }
 
     public int TotalNodes()
