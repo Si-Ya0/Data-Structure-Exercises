@@ -22,6 +22,7 @@ public class MyLinkedList
     Node tailNode;
     Node node;
 
+
     static void Main(string[] args)
     {
         MyLinkedList myLinkedList = new MyLinkedList(); //Have to assign specifically to the class as a var (didn't know and it OOP'ed)
@@ -49,10 +50,10 @@ public class MyLinkedList
         myLinkedList.PrintLinkedList();
         myLinkedList.Remove(2);
         myLinkedList.PrintLinkedList();
-        myLinkedList.Remove(myLinkedList.headNode);
-        myLinkedList.Remove(myLinkedList.tailNode);
-        myLinkedList.RemoveFirst();
-        myLinkedList.RemoveLast();
+        myLinkedList.ReverseLinkedList();
+        myLinkedList.PrintLinkedList();
+
+        myLinkedList.SortLinkedList(SortType.SMALL_TO_LARGE);
         myLinkedList.PrintLinkedList();
 
     }
@@ -297,14 +298,90 @@ public class MyLinkedList
         node = null;
     }
 
-    public void ReverseLinkedList()
+    public void ReverseLinkedList() //Solved this first try!!!
     {
+        node = headNode;
+        while (node != null)
+        {
+            Node tempPrevNode = node.previous;
+            node.previous = node.next;
+            node.next = tempPrevNode;
+            node = node.previous;
+        }
         //how to reverse algo
+        //tail becomes head, head comes tail
+        //Previous becomes next, next becomes previous
+        Node tempNode = tailNode;
+        tailNode = headNode;
+        headNode = tempNode;
+
+        //head and tail nodes are swapped;
     }
 
-    public void SortLinkedList()
+    public void SortLinkedList(SortType sortType)
     {
-        
+        node = headNode;
+        Node StartPointNode = headNode;
+        int largestNum = node.data;
+        int allNodesAccounted = 0;
+
+        if (sortType == SortType.SMALL_TO_LARGE)
+        {
+            while (allNodesAccounted == TotalNodes() - 1)
+            {
+                node = StartPointNode;
+                 //Finds largest and append to front
+                while (node != null)
+                {
+                    if (StartPointNode == null) break;
+                    if (largestNum > node.data) largestNum = node.data;
+                    node = node.next;
+                }
+                //finds largest data node 
+                node = Search(largestNum);
+                Remove(node);
+                Prepend(largestNum);
+                largestNum = StartPointNode.data;
+                allNodesAccounted++;
+            }
+        }
+
+        else if (sortType == SortType.LARGE_TO_SMALL)
+        {
+            
+        }
+
+        //15, 10, 43, 2, 443, 20, base list e.g. 
+        //intitial swap with next node
+        //loop 1
+        //10, 15, 43, 2, 443, 20, index 0
+        //10, 15, 43, 2, 443, 20, index 1
+        //10, 15, 2, 43, 443, 20, index 2
+        //10, 15, 2, 43, 443, 20  index 3
+        //10, 15, 2, 43, 20, 443, index 4
+
+        //loop 2
+        //10, 15, 2, 43, 20, 443, //index 0
+        //10, 2, 15, 43, 20, 443, //index 1
+        //10, 2, 15, 43, 20, 443, //index 2
+        //10, 2, 15, 20, 43, 443, //index 3
+        //10, 2, 15, 20, 43, 443, //index 4
+
+        //loop 3
+        //2, 10, 15, 20, 43, 443, //index 0
+        //2, 10, 15, 20, 43, 443, //index 1
+        //2, 10, 15, 20, 43, 443, //index 2
+        //2, 10, 15, 20, 43, 443, //index 3
+        //2, 10, 15, 20, 43, 443, //index 4
+
+
+
+    }
+
+    public void SwapNodes(Node nodeOne, Node nodeTwo)
+    {
+        int nodeOneIndex = GetNodeIndex(nodeOne);
+        int nodeTwoIndex = 
     }
 
     public int TotalNodes()
