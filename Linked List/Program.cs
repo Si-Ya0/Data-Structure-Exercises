@@ -55,6 +55,7 @@ public class MyLinkedList
 
         //myLinkedList.SortLinkedList(SortType.SMALL_TO_LARGE);
         myLinkedList.SwapNodes(myLinkedList.headNode.next.next, myLinkedList.tailNode.previous);
+
         myLinkedList.PrintLinkedList();
 
     }
@@ -381,11 +382,24 @@ public class MyLinkedList
     {
         int nodeOneIndex = GetNodeIndex(nodeOne);
         int nodeTwoIndex = GetNodeIndex(nodeTwo);
+        //if nodes are head or tail???
+        if (nodeOne == headNode)
+        {
+            Insert()
+        }
+
+        else if (nodeTwo == headNode)
+
+        if (nodeOne == tailNode)
+
+        else if (nodeTwo == tailNode)
+
 
         Insert(nodeTwoIndex, nodeOne.data);
         Remove(nodeOne);
         Insert(nodeOneIndex, nodeTwo.data);
         Remove(nodeTwo);
+        
     }
 
     public int TotalNodes()
