@@ -375,9 +375,6 @@ public class MyLinkedList
         //2, 10, 15, 20, 43, 443, //index 2
         //2, 10, 15, 20, 43, 443, //index 3
         //2, 10, 15, 20, 43, 443, //index 4
-
-
-
     }
 
     public void SwapNodes(Node nodeOne, Node nodeTwo)
